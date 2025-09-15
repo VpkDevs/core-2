@@ -283,13 +283,15 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Cyberpunk Authentication UI"
     - "Glassmorphic Dashboard"
     - "Account Management Interface"
     - "Email Management Interface"
     - "Trial Tracking Interface"
-    - "Cyberpunk Visual Effects"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Glassmorphic Dashboard"
+    - "Account Management Interface"
+    - "Email Management Interface"
+    - "Trial Tracking Interface"
   test_all: false
   test_priority: "high_first"
 
