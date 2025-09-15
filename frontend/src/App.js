@@ -43,6 +43,11 @@ const AuthProvider = ({ children }) => {
       localStorage.setItem('token', access_token);
       setToken(access_token);
       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+      
+      // Fetch user data to trigger state update
+      const userResponse = await axios.get(`${API}/me`);
+      setUser(userResponse.data);
+      
       return true;
     } catch (error) {
       throw error;
@@ -56,6 +61,11 @@ const AuthProvider = ({ children }) => {
       localStorage.setItem('token', access_token);
       setToken(access_token);
       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+      
+      // Fetch user data to trigger state update
+      const userResponse = await axios.get(`${API}/me`);
+      setUser(userResponse.data);
+      
       return true;
     } catch (error) {
       throw error;
