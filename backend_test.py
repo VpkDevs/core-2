@@ -10,13 +10,14 @@ import sys
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, Optional
 import uuid
+import os
 
 # Configuration
-BASE_URL = "https://nexus-dash.preview.emergentagent.com/api"
+BASE_URL = os.environ.get("NEXUS_API_URL", "http://localhost:8001/api")
 TEST_USER_DATA = {
     "username": "nexus_test_user",
     "email": "nexus.test@cyberpunk.com",
-    "password": "CyberPunk2077!"
+    "password": os.environ.get("NEXUS_TEST_PASSWORD", "change-me-test-only")
 }
 
 class NEXUSAPITester:
